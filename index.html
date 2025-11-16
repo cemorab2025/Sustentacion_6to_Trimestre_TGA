@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Proyecto: Informe y Sustentación</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de la fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Estilos personalizados -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+            color: #d1d5db; /* text-gray-300 */
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #60a5fa, #c084fc); /* blue-400 to purple-400 */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card {
+            background-color: #1f2937; /* bg-gray-800 */
+            border: 1px solid #374151; /* border-gray-700 */
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 2.5rem; /* pl-10 */
+            padding-bottom: 1.5rem; /* pb-6 */
+            border-left: 2px solid #374151; /* border-gray-700 */
+        }
+        .timeline-icon {
+            position: absolute;
+            left: -0.875rem; /* -left-3.5 */
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.75rem; /* w-7 */
+            height: 1.75rem; /* h-7 */
+            border-radius: 9999px; /* rounded-full */
+            background-color: #3b82f6; /* bg-blue-500 */
+        }
+        .timeline-item:last-child {
+            border-left-color: transparent;
+        }
+        .progress-bar-container {
+            background-color: #374151; /* bg-gray-700 */
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            background: linear-gradient(to right, #3b82f6, #8b5cf6); /* bg-blue-500 to purple-500 */
+            height: 100%;
+            border-radius: 9999px;
+        }
+        .donut-chart {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: conic-gradient(#3b82f6 77%, #374151 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .donut-chart::before {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background: #1f2937; /* bg-gray-800 */
+            border-radius: 50%;
+        }
+        .donut-chart-text {
+            position: relative;
+            z-index: 10;
+            font-size: 1.25rem; /* text-xl */
+            font-weight: 700; /* font-bold */
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        
+        <!-- Cabecera -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold gradient-text mb-4">
+                Guía Definitiva para el Informe Final y la Sustentación del Proyecto
+            </h1>
+            <p class="text-xl text-gray-400">
+                Tecnólogo en Gestión Administrativa (6to Trimestre)
+            </p>
+        </header>
+
+        <!-- Tarjeta de Objetivo y Recordatorio Clave -->
+        <div class="card p-6 mb-12 flex flex-col md:flex-row items-center gap-6">
+            <div class="flex-shrink-0">
+                <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center">
+                    <i data-lucide="award" class="w-8 h-8 text-white"></i>
+                </div>
+            </div>
+            <div>
+                <h2 class="text-2xl font-bold text-white mb-2">Objetivo y Recordatorio Clave</h2>
+                <p class="mb-2">
+                    <strong>Objetivo:</strong> Consolidar hallazgos, ejecución y resultados en un informe técnico y una sustentación ejecutiva (18 min equipo + 3 min empresario).
+                </p>
+                <p class="text-yellow-400 font-semibold">
+                    <strong>Recordatorio Clave:</strong> Su audiencia no conoce el día a día. Deben contar una historia clara, directa y demostrar el impacto con <span class="underline decoration-wavy">evidencias reales</span>.
+                </p>
+            </div>
+        </div>
+
+        <!-- Contenido Principal (2 Columnas) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+            <!-- Columna 1: El Informe Final -->
+            <section>
+                <h2 class="text-3xl font-bold text-white mb-6 flex items-center gap-3">
+                    <i data-lucide="file-text" class="w-8 h-8 text-blue-400"></i>
+                    Parte 1: Estructura del Informe Final
+                </h2>
+                <p class="text-lg text-gray-400 mb-8">
+                    Esta es su "Biblia" técnica. Aquí debe estar el 100% del detalle que no cabe en la sustentación.
+                </p>
+
+                <!-- Línea de tiempo / Stepper para el Informe -->
+                <div class="relative">
+                    <div class="timeline-item">
+                        <span class="timeline-icon"><i data-lucide="book" class="w-4 h-4 text-white"></i></span>
+                        <h3 class="text-xl font-semibold text-white mb-2">1. Preliminares</h3>
+                        <ul class="list-disc list-inside text-gray-300 space-y-1">
+                            <li>Portada (Título, MiPyme, Aprendices, etc.)</li>
+                            <li>Tabla de Contenido</li>
+                            <li>Introducción (Contexto, Justificación, Objetivos)</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-icon"><i data-lucide="users" class="w-4 h-4 text-white"></i></span>
+                        <h3 class="text-xl font-semibold text-white mb-2">2. Fase 0: Contextualización</h3>
+                        <ul class="list-disc list-inside text-gray-300 space-y-1">
+                            <li><strong>Proyecto:</strong> Nombre, fase, actividad.</li>
+                            <li><strong>Equipo:</strong> Quiénes son (el equipo "consultor").</li>
+                            <li><strong>Empresa:</strong> Caracterización completa (Nombre, historia, Misión, Visión).</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-icon"><i data-lucide="search" class="w-4 h-4 text-white"></i></span>
+                        <h3 class="text-xl font-semibold text-white mb-2">3. Fase 1: Análisis (Diagnóstico)</h3>
+                        <ul class="list-disc list-inside text-gray-300 space-y-1">
+                            <li>Hallazgos Principales (Ej. "Crecimiento desordenado").</li>
+                            <li>Instrumentos de Detección (Detallar CADA uno).</li>
+                            <li>Matriz DOFA Completa.</li>
+                            <li>Análisis Cruzado (TOWS) - De aquí nacen las estrategias.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-icon"><i data-lucide="clipboard-list" class="w-4 h-4 text-white"></i></span>
+                        <h3 class="text-xl font-semibold text-white mb-2">4. Fase 2: Planeación</h3>
+                        <ul class="list-disc list-inside text-gray-300 space-y-1">
+                            <li>Listado Completo de Estrategias.</li>
+                            <li>Priorización (¿Por qué unas sí y otras no?).</li>
+                            <li>Cronograma (Ej. Diagrama de Gantt).</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-icon"><i data-lucide="heart" class="w-4 h-4 text-white"></i></span>
+                        <h3 class="text-xl font-semibold text-white mb-2">5. Fase 3 y 4: Ejecución y Evaluación</h3>
+                        <p class="text-yellow-400 font-medium mb-3">El corazón del proyecto. Detallar CADA estrategia implementada:</p>
+                        <div class="card p-4 bg-gray-900 border-gray-700">
+                            <ul class="space-y-2">
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400"></i>Nombre de la Estrategia</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400"></i>Problemática/Hallazgo Específico</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400"></i>Forma de Detección (Técnica)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400"></i>Solución Abordada (El "Cómo" Técnico)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400"></i>Fecha de Entrega/Capacitación</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400"></i>Estado (Ej. "100% Implementado")</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400"></i>Medición de Impacto (KPI Actual)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400"></i>Resultados Obtenidos (Financiero)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-400"></i>Impacto Futuro y Recomendaciones</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-icon"><i data-lucide="flag" class="w-4 h-4 text-white"></i></span>
+                        <h3 class="text-xl font-semibold text-white mb-2">6. Conclusiones y Recomendaciones</h3>
+                        <ul class="list-disc list-inside text-gray-300 space-y-1">
+                            <li>Conclusión del Proyecto (¿Se cumplieron objetivos?).</li>
+                            <li>Conclusión de los Aprendices (¿Qué aprendieron?).</li>
+                            <li>Recomendaciones (¿Qué sigue para la empresa?).</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-icon"><i data-lucide="camera" class="w-4 h-4 text-white"></i></span>
+                        <h3 class="text-xl font-semibold text-white mb-2">7. Anexos (Evidencias Reales)</h3>
+                        <div class="card p-4 bg-red-900 border-red-700 text-white font-bold text-center text-lg rounded-lg mb-4">
+                            <i data-lucide="ban" class="w-5 h-5 inline-block mr-2"></i> ¡PROHIBIDO FOTOS DE IA!
+                        </div>
+                        <ul class="list-disc list-inside text-gray-300 space-y-1">
+                            <li>Formatos de encuestas y entrevistas (vacíos).</li>
+                            <li>Listas de chequeo usadas.</li>
+                            <li>Formatos diseñados (Kardex, Cuentas por pagar).</li>
+                            <li><strong>Evidencias Fotográficas (Reales):</strong>
+                                <ul class="list-circle list-inside ml-4">
+                                    <li>Fachada de la empresa.</li>
+                                    <li>El "Antes" (desorden).</li>
+                                    <li>El "Durante" (capacitando, en reuniones).</li>
+                                    <li>El "Después" (orden, personal usando formatos).</li>
+                                </ul>
+                            </li>
+                            <li>Cartas de aceptación y agradecimiento.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Columna 2: La Sustentación -->
+            <section>
+                <h2 class="text-3xl font-bold text-white mb-6 flex items-center gap-3">
+                    <i data-lucide="presentation" class="w-8 h-8 text-purple-400"></i>
+                    Parte 2: Checklist de Diapositivas
+                </h2>
+                <p class="text-lg text-gray-400 mb-8">
+                    Presentación "Táctica". 10 estrategias en ~10-12 minutos.
+                </p>
+
+                <!-- Tarjeta: Guion de 60 Segundos -->
+                <div class="card p-6 mb-8 border-t-4 border-blue-500">
+                    <h3 class="text-2xl font-bold text-white mb-4 flex items-center gap-3">
+                        <i data-lucide="alarm-clock" class="w-6 h-6 text-blue-400"></i>
+                        El Guion de 60 Segundos (Por Estrategia)
+                    </h3>
+                    <p class="text-gray-300">¡Ensaya este guion hasta la perfección!</p>
+                    <ul class="mt-4 space-y-3">
+                        <li class="flex items-start gap-3">
+                            <strong class="text-blue-300 w-20 flex-shrink-0">Problema (15s):</strong>
+                            <span>"El hallazgo aquí era [Problema]. Lo detectamos vía [Instrumento]."</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <strong class="text-blue-300 w-20 flex-shrink-0">Solución (25s):</strong>
+                            <span>"Para solucionarlo, diseñamos [Solución]... como ven en la foto [Evidencia "Antes/Después"]... Ya está 100% implementada."</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <strong class="text-blue-300 w-20 flex-shrink-0">Impacto (20s):</strong>
+                            <span>"El resultado más importante es que logramos [KPI/Impacto]. Recomendamos..."</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Línea de tiempo / Stepper para las Diapositivas -->
+                <div class="relative">
+                    <div class="timeline-item">
+                        <span class="timeline-icon !bg-purple-500"><i data-lucide="power" class="w-4 h-4 text-white"></i></span>
+                        <h3 class="text-xl font-semibold text-white mb-2">Diapositiva 1: Portada (1 min)</h3>
+                        <p class="text-gray-300">Título, MiPyme, Aprendices. Foto impactante del equipo con el empresario. Saludo.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-icon !bg-purple-500"><i data-lucide="building" class="w-4 h-4 text-white"></i></span>
+                        <h3 class="text-xl font-semibold text-white mb-2">Diapositiva 2: La Empresa y el Reto (2 min)</h3>
+                        <p class="text-gray-300">Foto real (fachada). Datos clave. El Hallazgo Principal. <span class="text-yellow-400">¡Evidencia visual del "Antes" (caos)!</span></p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-icon !bg-purple-500"><i data-lucide="layout-dashboard" class="w-4 h-4 text-white"></i></span>
+                        <h3 class="text-xl font-semibold text-white mb-2">Diapositiva 3: Diagnóstico y Plan (2 min)</h3>
+                        <p class="text-gray-300">Herramientas (iconos). DOFA Cruzado simple. Gráfico de Ejecución (Gauge o Barra de Progreso). Ej: "10/13 Implementadas (75%)".</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-icon !bg-purple-500"><i data-lucide="copy" class="w-4 h-4 text-white"></i></span>
+                        <h3 class="text-xl font-semibold text-white mb-2">Módulo de Estrategias (DiapB. 4-13) (10-12 min)</h3>
+                        <p class="text-gray-300 mb-4">Usar la plantilla de 60 segundos. 1 diapositiva por estrategia.</p>
+                        <div class="card p-4 bg-gray-900 border-gray-700">
+                            <h4 class="font-semibold text-white mb-2">Plantilla de Diapositiva de Estrategia:</h4>
+                            <ul class="list-disc list-inside text-gray-300 space-y-1">
+                                <li>Título (Ej. "E1: Sistema de Control de Cuentas por Pagar")</li>
+                                <li>Visual: Hallazgo (Pagos duplicados)</li>
+                                <li>Visual: Detección (Entrevista)</li>
+                                <li>Visual: Solución (¡FOTO ANTES/DESPUÉS!)</li>
+                                <li>Visual: Estado (100% Implementado)</li>
+                                <li>Visual: Impacto (¡Cero pagos duplicados! Ahorro: $XXX)</li>
+                                <li>Visual: Recomendación</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <span class="timeline-icon !bg-purple-500"><i data-lucide="bar-chart-3" class="w-4 h-4 text-white"></i></span>
+                        <h3 class="text-xl font-semibold text-white mb-2">Diapositiva 14: Conclusiones de Impacto (1.5 min)</h3>
+                        <p class="text-gray-300 mb-4">Resumen visual con 3 indicadores clave de GESTIÓN.</p>
+                        <!-- Mockup del Dashboard -->
+                        <div class="card p-6">
+                            <h4 class="text-lg font-bold text-white text-center mb-4">Simulación: Dashboard de Impacto</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                                <div class="card p-4 bg-gray-900">
+                                    <h5 class="text-sm font-semibold text-gray-400 mb-2">Adopción de Estrategias</h5>
+                                    <div class="donut-chart mx-auto mb-2">
+                                        <span class="donut-chart-text text-blue-400">77%</span>
+                                    </div>
+                                    <span class="text-white font-bold">10 / 13</span>
+                                </div>
+                                <div class="card p-4 bg-gray-900">
+                                    <h5 class="text-sm font-semibold text-gray-400 mb-2">Tasa de Ejecución</h5>
+                                    <div class="h-24 flex items-center justify-center">
+                                        <div class="w-full">
+                                            <span class="text-white font-bold text-2xl mb-2 block">100%</span>
+                                            <div class="progress-bar-container h-3 w-full">
+                                                <div class="progress-bar" style="width: 100%;"></div>
+                                            </div>
+                                            <span class="text-white font-bold mt-2 block">10 / 10</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card p-4 bg-gray-900">
+                                    <h5 class="text-sm font-semibold text-gray-400 mb-2">Impacto Global Verificado</h5>
+                                    <div class="h-24 flex flex-col items-center justify-center">
+                                        <i data-lucide="shield-check" class="w-12 h-12 text-green-500 mb-2"></i>
+                                        <span class="text-white font-bold text-2xl">100%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-icon !bg-purple-500"><i data-lucide="lightbulb" class="w-4 h-4 text-white"></i></span>
+                        <h3 class="text-xl font-semibold text-white mb-2">Diapositiva 15: Conclusión de Aprendices (1.5 min)</h3>
+                        <p class="text-gray-300">¿Qué aprendieron como tecnólogos? (Ej. "Aprendimos que las soluciones simples generan un impacto real..."). Foto de cierre del equipo sonriendo.</p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <span class="timeline-icon !bg-purple-500"><i data-lucide="mic" class="w-4 h-4 text-white"></i></span>
+                        <h3 class="text-xl font-semibold text-white mb-2">Diapositiva 16: La Voz del Empresario (3 min)</h3>
+                        <p class="text-gray-300">Título: "La Voz de la Experiencia". ¡Reproducir video o dar paso al empresario en vivo!</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <span class="timeline-icon !bg-purple-500"><i data-lucide="check-square" class="w-4 h-4 text-white"></i></span>
+                        <h3 class="text-xl font-semibold text-white mb-2">Diapositiva 17: Cierre y Preguntas</h3>
+                        <p class="text-gray-300">"¡Muchas Gracias!". Nombres y correos. Foto grupal.</p>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </div>
+
+    <!--
+    Activación de Íconos:
+    1. Carga la biblioteca de Lucide.
+    2. Inmediatamente después, llama a createIcons().
+       Al estar al final del body, no se necesita "DOMContentLoaded" y se evita el error.
+    -->
+    <script src="https://unpkg.com/lucide@0.395.0/dist/lucide.min.js" onload="lucide.createIcons()"></script>
+</body>
+</html>
